@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prakash | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #f7f8fa, #e2eafc);
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff5e62, #ff9966);
+      text-align: center;
+      padding: 70px 20px 50px;
+      color: white;
+    }
+
+    header img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 0 15px rgba(255,255,255,0.4);
+      object-fit: cover;
+      animation: float 4s ease-in-out infinite;
+      margin: 10px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin: 15px 0 10px;
+      animation: glow 1.5s infinite alternate;
+      text-shadow: 0 0 5px white, 0 0 15px #ffc107;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px white, 0 0 20px #ffc107; }
+      to { text-shadow: 0 0 20px white, 0 0 30px #ffc107; }
+    }
+
+    header p {
+      font-size: 1.2rem;
+      height: 1.5em;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 60px 20px;
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.8s ease-out;
+    }
+
+    section.visible {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    section h2::after {
+      content: '';
+      width: 60px;
+      height: 4px;
+      background: #ff5e62;
+      display: block;
+      margin: 10px auto 0;
+      border-radius: 5px;
+    }
+
+    .skills {
+      text-align: center;
+    }
+
+    .skills span {
+      display: inline-block;
+      background: #333;
+      color: #fff;
+      padding: 10px 16px;
+      margin: 8px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .skills span:hover {
+      background: #ff5e62;
+      transform: scale(1.1);
+    }
+
+    .project {
+      background: #fff;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .project a {
+      color: #ff5e62;
+      font-weight: 600;
+    }
+
+    .btn {
+      background: #ff5e62;
+      color: #fff;
+      padding: 12px 20px;
+      margin: 10px 5px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #e04646;
+    }
+
+    footer {
+      background: #1f1f1f;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    footer .btn {
+      background: #333;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      margin: 0 10px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    footer .btn:hover {
+      background: #ff5e62;
+      transform: scale(1.2);
+    }
+
+    footer p {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .skills span {
+        margin: 5px;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="myphoto.jpg" alt="Profile" />
+  <h1>Hi, I'm Prakash</h1>
+  <p id="typed-text"></p>
+</header>
+
+<section>
+  <h2>About Me</h2>
+  <p style="text-align: center;">
+    Part-time coder, full-time coffee lover ☕. I turn simple ideas into stylish digital stories using HTML, CSS, and JavaScript.
+  </p>
+  <p>From chef and communicator to nursing intern — now I'm ready to take on bigger challenges and create real impact</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="skills">
+    <span>HTML5</span>
+    <span>CSS3</span>
+    <span>JavaScript</span>
+    <span>Bootstrap</span>
+    <span>GitHub</span>
+    <span>Nursing</span>
+    <span>Tally Prime</span>
+    <span>CCC</span>
+    <span>Chef</span>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="project">
+    <h3>My Live Website</h3>
+    <p>A simple responsive site hosted on GitHub Pages.</p>
+    <a href="https://prakash2320.github.io/" target="_blank">Visit Website</a>
+  </div>
+  <div class="project">
+    <h3>Mini HTML/CSS Game</h3>
+    <p>Fun little browser game <i class="fa-solid fa-puzzle-piece"></i></p>
+    <a href="/portfolio/my photos/index2.html">Play Now</a>
+  </div>
+  <div class="project">
+    <h3>Burger King UI</h3>
+    <p>Clean design for food lovers 🍔</p>
+    <a href="https://prakash2320.github.io/cafe.index/" target="_blank">Try Now</a>
+  </div>
+</section>
+
+<section>
+  <h2>Resume</h2>
+  <p><strong>Education:</strong> Fullstack Dev</p>
+  <p><strong>Experience:</strong> Chef, Communicator, and Nursing Intern now i am looking big oportunity</p>
+  
+</section>
+
+<section>
+  <h2>Contact Me</h2>
+  <a href="mailto:prakashsabare82@gmail.com" class="btn">Email Me</a>
+  <a href="https://github.com/prakash2320" class="btn" target="_blank">GitHub</a>
+</section>
+
+<footer>
+  <a href="https://www.instagram.com/prakash_sofficial" class="btn"><i class="fab fa-instagram" style="color: #fff;"></i></a>
+  <a href="#" class="btn"><i class="fab fa-whatsapp" style="color: #fff;"></i></a>
+  <a href="#" class="btn"><i class="fab fa-snapchat" style="color: #fff;"></i></a>
+  <p>© 2025 Prakash | with 💻</p>
+</footer>
+
+<script>
+  const text = "Front-End Web Developer | HTML • CSS • JavaScript";
+  let i = 0;
+  const speed = 70;
+  const typedText = document.getElementById("typed-text");
+
+  function typeWriter() {
+    if (i < text.length) {
+      typedText.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, speed);
+    }
+  }
+  window.onload = typeWriter;
+
+  const sections = document.querySelectorAll("section");
+  function revealOnScroll() {
+    const triggerBottom = window.innerHeight * 0.85;
+    sections.forEach((section) => {
+      const sectionTop = section.getBoundingClientRect().top;
+      if (sectionTop < triggerBottom) {
+        section.classList.add("visible");
+      } else {
+        section.classList.remove("visible");
+      }
+    });
+  }
+  window.addEventListener("scroll", revealOnScroll);
+  window.addEventListener("load", revealOnScroll);
+</script>
+
+</body>
+</html>
+ 
